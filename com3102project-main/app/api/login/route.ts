@@ -89,8 +89,7 @@ export async function POST(request: Request) {
         console.error("PHP login API returned an invalid success response.");
         return Response.json({ error: "Login service is unavailable." }, { status: 502 });
       }
-
-      const isHsuStaff = getBooleanFlag(loginResult, "isHsuStaff", "is_hsu_staff");
+const isHsuStaff = getBooleanFlag(loginResult, "isHsuStaff", "is_hsu_staff");
       if (isHsuStaff === null) {
         console.error("PHP login API omitted or returned an invalid staff status.");
         return Response.json(
@@ -102,6 +101,7 @@ export async function POST(request: Request) {
         );
       }
 
+      // Older PHP endpoints may not return student status; default to false.
       const isHsuStudent =
         getBooleanFlag(loginResult, "isHsuStudent", "is_hsu_student") ?? false;
 
